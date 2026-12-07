@@ -68,19 +68,16 @@ public class Procesos {
                             break;
 
                         case 7:
-                            JOptionPane.showMessageDialog(null,
-                                    "Programa finalizado.");
+                            JOptionPane.showMessageDialog(null, "Programa finalizado.");
                             break;
 
                         default:
-                            JOptionPane.showMessageDialog(null,
-                                    "Opción no válida.");
+                            JOptionPane.showMessageDialog(null, "Opción no válida.");
                     }
 
                 } catch (NumberFormatException e) {
 
-                    JOptionPane.showMessageDialog(null,
-                            "Debe ingresar un número.");
+                    JOptionPane.showMessageDialog(null, "Debe ingresar un número.");
                 }
             }
 
@@ -106,21 +103,17 @@ public class Procesos {
             documento = documento.trim();
 
             if (documento.isEmpty()) {
-                JOptionPane.showMessageDialog(null,
-                        "El documento no puede estar vacío.");
+                JOptionPane.showMessageDialog(null, "El documento no puede estar vacío.");
                 continue;
             }
 
             if (buscarPorDocumento(documento) != null) {
 
-                JOptionPane.showMessageDialog(null,
-                        "Ya existe un empleado con ese documento.");
+                JOptionPane.showMessageDialog(null, "Ya existe un empleado con ese documento.");
 
             } else {
 
-                String nombre = JOptionPane.showInputDialog(
-                        "Ingrese el nombre del empleado:"
-                );
+                String nombre = JOptionPane.showInputDialog("Ingrese el nombre del empleado:");
 
                 if (nombre == null) {
                     return;
@@ -154,9 +147,7 @@ public class Procesos {
                     return;
                 }
 
-                Empleado empleado = new Empleado(
-                        documento, nombre, sueldo, edad, categoria
-                );
+                Empleado empleado = new Empleado(documento, nombre, sueldo, edad, categoria);
 
                 empleados.add(empleado);
 
@@ -173,9 +164,7 @@ public class Procesos {
 
         while (true) {
 
-            String dato = JOptionPane.showInputDialog(
-                    "Ingrese el sueldo mensual:"
-            );
+            String dato = JOptionPane.showInputDialog("Ingrese el sueldo mensual:");
 
             if (dato == null) {
                 return null;
@@ -251,9 +240,7 @@ public class Procesos {
     // Consultar empleado
     public void buscarEmpleado() {
 
-        String documento = JOptionPane.showInputDialog(
-                "Ingrese el documento que desea buscar:"
-        );
+        String documento = JOptionPane.showInputDialog("Ingrese el documento que desea buscar:");
 
         if (documento == null) {
             return;
@@ -263,27 +250,22 @@ public class Procesos {
 
         if (empleado != null) {
 
-            JOptionPane.showMessageDialog(
-                    null,
-                    empleado.mostrarInformacion(),
-                    "Información del empleado",
-                    JOptionPane.INFORMATION_MESSAGE
+            JOptionPane.showMessageDialog(null, empleado.mostrarInformacion(), "Información del empleado", JOptionPane.INFORMATION_MESSAGE
             );
 
         } else {
 
-            JOptionPane.showMessageDialog(null,
-                    "Empleado no encontrado.");
+            JOptionPane.showMessageDialog(null, "Empleado no encontrado.");
         }
     }
 
-    // Listar todos los empleados
+    // Mostrar todos los empleados
+
     public void listarEmpleados() {
 
         if (empleados.isEmpty()) {
 
-            JOptionPane.showMessageDialog(null,
-                    "No hay empleados registrados.");
+            JOptionPane.showMessageDialog(null, "No hay empleados registrados.");
 
             return;
         }
@@ -298,7 +280,8 @@ public class Procesos {
         JOptionPane.showMessageDialog(null, informacion, "Empleados registrados", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    // Calcular promedio de aportes
+    // opcional si me queda riempo
+
     public void calcularPromedioAportes() {
 
         if (empleados.isEmpty()) {
@@ -317,16 +300,15 @@ public class Procesos {
 
         double promedio = sumaAportes / empleados.size();
 
-        JOptionPane.showMessageDialog(
-                null,
-                "PROMEDIO DE APORTES\n\n" +
-                        "Total de empleados: " + empleados.size() +
-                        "\nSuma de aportes: $" + sumaAportes +
-                        "\nPromedio: $" + promedio
+        JOptionPane.showMessageDialog(null, "PROMEDIO DE APORTES\n\n" +
+                                                                   "Total de empleados: " + empleados.size() +
+                                                                   "\nSuma de aportes: $" + sumaAportes +
+                                                                   "\nPromedio: $" + promedio
         );
     }
 
     // Contar empleados mayores de 60 años
+
     public void contarMayoresDe60() {
 
         int contador = 0;
@@ -356,7 +338,6 @@ public class Procesos {
             }
         }
 
-        JOptionPane.showMessageDialog(null, "Cantidad de empleados menores de 30 años: " + contador
-        );
+        JOptionPane.showMessageDialog(null, "Cantidad de empleados menores de 30 años: " + contador);
     }
 }

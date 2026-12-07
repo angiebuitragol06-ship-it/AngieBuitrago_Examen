@@ -45,8 +45,6 @@ public class Empleado {
                 break;
         }
 
-
-
         aporteMensual = sueldoMensual * porcentajeAporte;
     }
 
@@ -77,6 +75,7 @@ public class Empleado {
     }
 
     // Mostrar información del empleado
+    
     public String mostrarInformacion() {
 
         return "DOCUMENTO: " + documento +
